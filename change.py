@@ -3,6 +3,8 @@ from errors import input_error
 
 @input_error
 def change_contact(args, book: AddressBook):
+    if len(args) < 3:
+        raise IndexError
     name, old_phone, new_phone = args
     record = book.find(name)
 
